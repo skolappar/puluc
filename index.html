@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Puluc – majskärnor och fångar, ett mayaspel</title>
+<meta name="description" content="Puluc spelas av mayafolk i Guatemala och Belize. Kasta fyra majskärnor, flytta dina stenar och ta Kottens stenar till fånga. Lär dig spelet, spela mot Kotten eller två på samma skärm. Sannolikhet, räkning och strategi. Fungerar offline.">
+<meta name="theme-color" content="#f4e7c9">
+<meta name="skolappar:version" content="1">
+<meta name="skolappar:updated" content="2026-12-08">
+<link rel="canonical" href="https://puluc.skolappar.org/">
+<meta property="og:title" content="Puluc – majskärnor och fångar, ett mayaspel">
+<meta property="og:description" content="Kasta fyra majskärnor och ta motståndarens stenar till fånga. Ett spel som mayafolk i Guatemala och Belize spelar.">
+<meta property="og:url" content="https://puluc.skolappar.org/">
+<meta property="og:image" content="https://puluc.skolappar.org/delningsbild.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="varlden.css">
+<link rel="stylesheet" href="spel.css">
+</head>
+<body>
+<header class="vl-top">
+  <button class="vl-knapp ljus liten" data-visa="meny" id="tillMeny">Meny</button>
+  <h1>Puluc <small>· Guatemala och Belize</small></h1>
+</header>
+<main>
+  <section class="vl-skarm syns" id="meny">
+    <div class="vl-meny">
+      <p class="ingress">Ett spel som mayafolk i Guatemala och Belize spelar. Kasta fyra majskärnor, gå över planen och ta motståndarens stenar till fånga.</p>
+      <div class="vl-val">
+        <button class="vl-knapp" id="b-lar">Lär dig spelet</button>
+        <div class="vl-ruta">
+          <h2>Spela mot Kotten</h2>
+          <div class="vl-nivaer">
+            <button class="vl-knapp" id="b-snall">Snäll</button>
+            <button class="vl-knapp korall" id="b-klurig">Klurig</button>
+          </div>
+        </div>
+        <button class="vl-knapp" id="b-tva">Två spelare</button>
+        <button class="vl-knapp ljus" data-visa="ursprung">Var kommer spelet ifrån?</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="vl-skarm" id="spel">
+    <div class="pu-spel">
+      <div class="pu-plan" id="plan" aria-label="Spelplanen"></div>
+      <div class="pu-sida">
+        <div class="vl-prat"><img id="kottenbild" src="kotten/hej-utan.svg" alt="Kotten"><p id="prat" aria-live="polite"></p></div>
+        <div class="pu-rad">
+          <div class="pu-kast">
+            <div class="pu-karnor" id="karnor" aria-label="Fyra majskärnor"></div>
+            <div class="pu-resultat" id="resultat"></div>
+          </div>
+          <button class="vl-knapp gul pu-kasta" id="kasta">Kasta majskärnorna</button>
+          <div class="pu-slut" id="slut" hidden>
+            <button class="vl-knapp" id="igen">Spela igen</button>
+            <button class="vl-knapp ljus" data-visa="meny">Menyn</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="vl-skarm" id="ursprung"></section>
+</main>
+<footer class="vl-fot">
+  <details>
+    <summary>För dig som är vuxen</summary>
+    <p>Puluc (även <i>bul</i>) spelas av mayafolk i Guatemalas högland och i Belize, bland annat av människor som talar q'eqchi' och mopan. Fyra majskärnor, svärtade på ena sidan, är tärningarna.</p>
+    <p>Barnet kastar kärnorna, räknar de svarta sidorna och väljer vilken sten som ska gå. Landar man på motståndaren tar man den till fånga. Spelet tränar räkning, sannolikhet (varför blir det oftast två?) och att väga risker.</p>
+    <p>Reglerna varierar mellan byar och berättare – vi spelar en dokumenterad version för två. Inga konton, ingen reklam, inget skickas någonstans. <a href="larare.html">Läs mer på lärarsidan</a>.</p>
+  </details>
+  <p class="vl-version">Version 1 · uppdaterad 2026-12-08 · <a href="larare.html">För lärare</a></p>
+</footer>
+<script src="kotten.js"></script>
+<script src="sma-ljud.js"></script>
+<script src="varlden.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

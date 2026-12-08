@@ -1,0 +1,58 @@
+/* Puluc – the game screen. Portrait: the road runs upwards (your home at the bottom).
+   Landscape: left to right (your home on the left). */
+.pu-spel { --c: clamp(38px, calc((100dvh - 300px) / 12.3), 72px); display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 10px 12px; }
+.pu-plan { display: flex; flex-direction: column-reverse; width: 100%; max-width: 520px; background: #8f6b43; border-radius: 16px; padding: 6px;
+  box-shadow: 0 3px 0 rgba(63, 58, 52, .18); }
+.pu-sida { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 8px; }
+.pu-ruta, .pu-hem { position: relative; background: #d9b98a; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 6px;
+  height: var(--c); touch-action: manipulation; }
+.pu-hem { height: calc(var(--c) * 1.25); background: #c9a272; flex-wrap: wrap; padding: 4px 8px; justify-content: flex-start; }
+.pu-hem .etikett { font-weight: 800; font-size: 14px; color: #3f3a34; background: rgba(255, 250, 243, .75); border-radius: 8px; padding: 0 6px; }
+.pu-hem .stenar { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+.pu-hem .dod { margin-left: auto; font-size: 13px; font-weight: 700; color: #3f3a34; background: rgba(255, 250, 243, .6); border-radius: 8px; padding: 0 6px; }
+.pu-skilj { flex: none; height: 6px; margin: 0 6px;
+  background: radial-gradient(ellipse 4px 3px at center, #f2c14e 85%, transparent 100%) 0 0 / 12px 6px repeat-x; }
+.pu-ruta .nr { position: absolute; left: 6px; top: 2px; font-size: 13px; font-weight: 800; color: rgba(63, 58, 52, .55); }
+.sten { width: calc(var(--c) * .62); height: calc(var(--c) * .62); border-radius: 50%; flex: none; position: relative;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .18), 0 2px 3px rgba(0, 0, 0, .3); }
+.sten.A { background: radial-gradient(circle at 35% 30%, #fffaf0, #e8d6b0 60%, #cdb383); border: 2px solid #a88f5e; }
+.sten.B { background: radial-gradient(circle at 35% 30%, #8a837b, #4a4540 60%, #2f2b28); border: 2px solid #22201e; }
+.sten.liten { width: calc(var(--c) * .3); height: calc(var(--c) * .3); box-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
+.pu-hem .sten { width: calc(var(--c) * .42); height: calc(var(--c) * .42); }
+.hog { display: flex; align-items: center; gap: 4px; }
+.hog .fangar { display: flex; flex-direction: column; gap: 2px; }
+.hog .antal { font-weight: 800; font-size: 14px; background: #fffaf3; border-radius: 8px; padding: 0 5px; }
+.kan { cursor: pointer; outline: 4px solid var(--star); outline-offset: -2px; animation: pu-puls 1s ease-in-out infinite alternate; }
+@keyframes pu-puls { from { outline-color: #f7c948; } to { outline-color: #fff3c4; } }
+.nyss { animation: pu-nyss .9s ease-out; }
+@keyframes pu-nyss { from { background: #fff3c4; } }
+.pu-rad { display: flex; align-items: center; gap: 10px; }
+.pu-kast { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: none; }
+.pu-karnor { display: flex; gap: 6px; }
+.pu-karnor svg { width: 26px; height: 40px; }
+.pu-karnor.rullar svg { animation: pu-rull .5s ease-out; }
+.pu-karnor.rullar svg:nth-child(2) { animation-duration: .6s; }
+.pu-karnor.rullar svg:nth-child(3) { animation-duration: .42s; }
+@keyframes pu-rull { 0% { transform: translateY(-26px) rotate(-260deg); } 100% { transform: none; } }
+.pu-resultat { font-size: 15px; font-weight: 800; min-height: 20px; white-space: nowrap; }
+.pu-kasta { min-height: 56px; font-size: 19px; flex: 1; }
+.pu-slut { display: flex; gap: 8px; flex: 1; }
+.pu-slut .vl-knapp { flex: 1; padding: 10px; }
+@media (min-aspect-ratio: 1/1) and (min-width: 640px) {
+  .pu-spel { --c: clamp(52px, calc((100vw - 110px) / 11.6), 92px); }
+  .pu-plan { flex-direction: row; max-width: none; width: auto; }
+  .pu-ruta, .pu-hem { height: min(calc(var(--c) * 3), calc(100dvh - 300px)); width: var(--c); flex-direction: column; }
+  .pu-hem { width: calc(var(--c) * 1.25); justify-content: flex-start; padding: 6px 4px; flex-wrap: nowrap; }
+  .pu-hem .stenar { justify-content: center; }
+  .pu-hem .dod { margin: auto 0 0; }
+  .pu-skilj { width: 6px; height: auto; margin: 6px 0;
+    background: radial-gradient(ellipse 3px 4px at center, #f2c14e 85%, transparent 100%) 0 0 / 6px 12px repeat-y; }
+  .hog { flex-direction: column; }
+  .hog .fangar { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .pu-sida { max-width: 900px; flex-direction: row; align-items: center; }
+  .pu-sida .vl-prat { flex: 1 1 360px; }
+  .pu-rad { flex: 1 1 420px; }
+  .pu-karnor svg { width: 32px; height: 50px; }
+  .pu-resultat { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .kan { animation: none; } .pu-karnor.rullar svg { animation: none; } }

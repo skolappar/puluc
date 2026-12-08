@@ -1,0 +1,16 @@
+{
+  "name": "Puluc",
+  "short_name": "Puluc",
+  "description": "Kasta fyra majskärnor och ta stenar till fånga – ett spel som mayafolk i Guatemala och Belize spelar.",
+  "lang": "sv",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4e7c9",
+  "theme_color": "#f4e7c9",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

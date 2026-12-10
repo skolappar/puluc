@@ -293,6 +293,7 @@ async function utfor(d) {
 }
 
 function nastaTur() {
+  VL.sparr();
   G.tur = ANDRA[G.tur];
   G.fas = 'kasta';
   G.karnor = []; visaKarnor(false);
@@ -310,6 +311,7 @@ function nastaTur() {
 
 function slut(vinnare) {
   G.vinnare = vinnare; G.fas = 'slut';
+  VL.sparr();
   const nm = NAMN();
   if (G.mode === 'kotten') {
     if (vinnare === 'A') { prat('Du vann! Jag har inga fria stenar kvar. Bra spelat!', 'jublar-utan'); VL.fest(); VL.ljud('vinst'); }
@@ -346,6 +348,7 @@ const TUT = [
     efterKast: 'Fyra steg. Gå in från hemmet och landa på Kotten.' }
 ];
 function tutStart() {
+  VL.sparr();
   const t = TUT[G.tut];
   if (t.lage) G.lage = lage(t.lage);
   G.tur = t.kotten ? 'B' : 'A';
@@ -378,6 +381,7 @@ async function kastaKotten() {
   tutNasta();
 }
 function tutNasta() {
+  VL.sparr();
   G.tut++;
   if (G.tut >= TUT.length) {
     G.tut = -1; G.fas = 'slut'; G.vinnare = 'A';

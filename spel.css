@@ -1,6 +1,24 @@
 /* Puluc – the game screen. Portrait: the road runs upwards (your home at the bottom).
    Landscape: left to right (your home on the left). */
-.pu-spel { --c: clamp(38px, calc((100dvh - 300px) / 12.3), 72px); display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 10px 12px; }
+/* --c (the height of a space in portrait) is set by app.js (VL.passa): as tall as it can be while the
+   bubble and the Kasta row stay in view without scrolling. Where it gives taller spaces, the kernels
+   and the button go beside the road, next to your home (.bredvid). */
+.pu-spel { --c: 38px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 12px;
+  padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+.pu-spel.bredvid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(96px, 30vw, 128px); grid-template-areas: "plan rad" "prat prat";
+  column-gap: 10px; align-items: end; max-width: 560px; margin: 0 auto; }
+.pu-spel.bredvid .pu-sida { display: contents; }
+.pu-spel.bredvid .pu-plan { grid-area: plan; max-width: none; }
+.pu-spel.bredvid .vl-prat { grid-area: prat; }
+.pu-spel.bredvid .pu-rad { grid-area: rad; flex-direction: column; align-items: stretch; gap: 8px; }
+.pu-spel.bredvid .pu-resultat { white-space: normal; text-align: center; line-height: 1.2; }
+.pu-spel.bredvid .pu-kasta { flex: none; font-size: 17px; padding: 8px 6px; hyphens: auto; -webkit-hyphens: auto; }
+.pu-spel.bredvid .pu-slut { flex: none; flex-direction: column; }
+.pu-spel.bredvid .pu-karnor { display: grid; grid-template-columns: repeat(2, auto); gap: 4px 8px; }
+/* a narrow home row may take two lines (name and stones, then "ute") */
+.pu-spel.bredvid .pu-hem { padding: 2px 6px; gap: 2px 4px; height: auto; min-height: calc(var(--c) * 1.25); align-content: center; }
+.pu-spel.bredvid .pu-hem .etikett { font-size: 13px; padding: 0 5px; }
+.pu-spel.bredvid .pu-hem .dod { font-size: 12px; padding: 0 5px; }
 .pu-plan { display: flex; flex-direction: column-reverse; width: 100%; max-width: 520px; background: #8f6b43; border-radius: 16px; padding: 6px;
   box-shadow: 0 3px 0 rgba(63, 58, 52, .18); }
 .pu-sida { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 8px; }
@@ -39,7 +57,7 @@
 .pu-slut { display: flex; gap: 8px; flex: 1; }
 .pu-slut .vl-knapp { flex: 1; padding: 10px; }
 @media (min-aspect-ratio: 1/1) and (min-width: 640px) {
-  .pu-spel { --c: clamp(52px, calc((100vw - 110px) / 11.6), 92px); }
+  .pu-spel { --c: clamp(52px, calc((100vw - 110px) / 11.6), 92px); gap: 10px; padding: 10px 12px; }
   .pu-plan { flex-direction: row; max-width: none; width: auto; }
   .pu-ruta, .pu-hem { height: min(calc(var(--c) * 3), calc(100dvh - 300px)); width: var(--c); flex-direction: column; }
   .pu-hem { width: calc(var(--c) * 1.25); justify-content: flex-start; padding: 6px 4px; flex-wrap: nowrap; }

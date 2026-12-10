@@ -170,7 +170,8 @@ function rita() {
   plan.innerHTML = delar.join('');
   const k = $('#kasta');
   k.disabled = !(G.fas === 'kasta' && !arKotten(G.tur));
-  k.textContent = G.mode === 'tva' ? `${nm[G.tur]}: kasta majskärnorna` : 'Kasta majskärnorna';
+  /* a soft hyphen: "majs-kärnorna" may break where the button is narrow */
+  k.textContent = G.mode === 'tva' ? `${nm[G.tur]}: kasta majs\u00ADkärnorna` : 'Kasta majs\u00ADkärnorna';
 }
 function karnaSvg(svart) {
   return `<svg viewBox="0 0 34 52" aria-label="${svart ? 'svart sida' : 'ljus sida'}"><path d="M17 2 C29 8 32 26 29 38 C27 47 22 50 17 50 C12 50 7 47 5 38 C2 26 5 8 17 2 Z" fill="${svart ? '#2b2622' : '#f2c14e'}" stroke="${svart ? '#111' : '#c99512'}" stroke-width="2"/>` +
@@ -194,11 +195,12 @@ function nyttSpel(mode, niva, lage) {
   $('#slut').hidden = true; $('#kasta').hidden = false;
   VL.visa('spel');
   visaKarnor(false);
-  if (mode === 'lar') { tutStart(); return; }
+  if (mode === 'lar') { tutStart(); VL.passa(); return; }
   G.fas = 'kasta';
   prat(mode === 'tva' ? 'Spelare 1 har de ljusa stenarna och börjar. Kasta majskärnorna!' :
     'Du har de ljusa stenarna. Kotten har de mörka. Kasta majskärnorna!');
   rita();
+  VL.passa();
 }
 
 function kastaKarnor(steg) {
@@ -420,8 +422,19 @@ $('#b-klurig').addEventListener('click', () => nyttSpel('kotten', 'klurig'));
 $('#b-tva').addEventListener('click', () => nyttSpel('tva'));
 $('#kasta').addEventListener('click', () => kasta());
 $('#igen').addEventListener('click', () => nyttSpel(G.mode === 'lar' ? 'kotten' : G.mode, G.niva));
+/* a tap on the seam between two spaces, or on the board's edge, counts for the nearest space
+   (at most 8 px away: the seams are 6 px, so no space takes a tap from its neighbour) */
+function narmast(e) {
+  let bast = null, d0 = Infinity;
+  $('#plan').querySelectorAll('[data-id]').forEach((c) => {
+    const r = c.getBoundingClientRect();
+    const d = Math.hypot(Math.max(r.left - e.clientX, 0, e.clientX - r.right), Math.max(r.top - e.clientY, 0, e.clientY - r.bottom));
+    if (d < d0) { d0 = d; bast = c; }
+  });
+  return d0 <= 8 ? bast : null;
+}
 $('#plan').addEventListener('click', (e) => {
-  const c = e.target.closest('[data-id]');
+  const c = e.target.closest('[data-id]') || narmast(e);
   if (!c) return;
   if (c.dataset.id === 'hem' && c.dataset.sida !== G.tur) { window.__sma && window.__sma('pet'); return; }
   valj(c.dataset.id);
@@ -429,6 +442,16 @@ $('#plan').addEventListener('click', (e) => {
 VL.ursprung($('#ursprung'), URSPRUNG);
 VL.narVisas((id) => { if (id !== 'spel') { G.kod++; G.fas = 'meny'; } });
 rita(); visaKarnor(false);
+/* portrait: the spaces as tall as they can be while the whole game stays in view (landscape: the CSS
+   sizes the road across the screen) */
+const liggande = () => { const W = document.documentElement.clientWidth, H = window.innerHeight; return W / H >= 1 && W >= 640; };
+VL.passa({
+  ram: $('.pu-spel'), min: 22, lagen: ['', 'bredvid'],
+  aktiv() { return !liggande(); },
+  satt(x) { if (x == null) $('.pu-spel').style.removeProperty('--c'); else $('.pu-spel').style.setProperty('--c', x + 'px'); },
+  /* beside the road only while the road keeps room for a home row: its name, five stones and "ute" */
+  max() { return $('.pu-spel').classList.contains('bredvid') && $('#plan').clientWidth < 190 ? 0 : 72; }
+});
 
 /* ---------------- test hook ---------------- */
 window.__puluc = {

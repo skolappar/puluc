@@ -6,7 +6,9 @@ tärningarna; stenar som landar på motståndaren tar den till fånga och bär d
 
 - `index.html` – sidan: meny, spelplan, "Var kommer spelet ifrån?" och rutan "För dig som är vuxen".
 - `app.js` – motor (rena funktioner), Kotten (slump / expectimax), handledning och testkroken `window.__puluc`.
-- `spel.css` – spelplanen: vägen går uppåt i stående läge och åt höger i liggande.
+- `spel.css` – spelplanen: vägen går uppåt i stående läge och åt höger i liggande. I stående läge sätter
+  `VL.passa` rutornas höjd så att allt syns utan att man scrollar; där det ger högre rutor står
+  majskärnorna och Kasta bredvid vägen, intill ditt hem.
 - `varlden.js` + `varlden.css` – seriens gemensamma ram (samma filer i alla spel i serien).
 - `kotten.js`, `kotten/` – maskoten, `sma-ljud.js` – tyst pet-lager.
 - `larare.html` – regler, vad eleven tränar, Lgr22, historia med källor, AI.

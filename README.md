@@ -1,19 +1,28 @@
 # Puluc
 
-Ett kapplöpnings- och fångstspel som mayafolk (q'eqchi', mopan) spelar i Guatemalas högland och i Belize,
-för åk 4–6. En del av serien **Världens spel** på Skolappar. Fyra majskärnor som är svarta på ena sidan är
-tärningarna; stenar som landar på motståndaren tar den till fånga och bär den med sig.
+Puluc spelas av mayafolk i Guatemala och Belize. Kasta fyra majskärnor, flytta dina stenar och ta Kottens stenar till fånga. Lär dig spelet, spela mot Kotten eller två på samma skärm. Sannolikhet, räkning och strategi. Fungerar offline.
 
-- `index.html` – sidan: meny, spelplan, "Var kommer spelet ifrån?" och rutan "För dig som är vuxen".
-- `app.js` – motor (rena funktioner), Kotten (slump / expectimax), handledning och testkroken `window.__puluc`.
-- `spel.css` – spelplanen: vägen går uppåt i stående läge och åt höger i liggande. I stående läge sätter
-  `VL.passa` rutornas höjd så att allt syns utan att man scrollar; där det ger högre rutor står
-  majskärnorna och Kasta bredvid vägen, intill ditt hem.
-- `varlden.js` + `varlden.css` – seriens gemensamma ram (samma filer i alla spel i serien).
-- `kotten.js`, `kotten/` – maskoten, `sma-ljud.js` – tyst pet-lager.
-- `larare.html` – regler, vad eleven tränar, Lgr22, historia med källor, AI.
-- `sw.js`, `manifest.webmanifest` – offline. `verktyg/bilder.cjs` – delningsbild och ikoner (Playwright).
-- `Dockerfile`, `deploy/nginx.conf` – som i de andra apparna.
+![Puluc](https://www.skolappar.org/images/0cd99a11ebdd1a04b99070b820ef6949.png)
+
+**Spela:** https://puluc.skolappar.org · **På Skolappar:** [skolappar.org/app/puluc](https://www.skolappar.org/app/puluc) · öppen källkod (MIT)
+
+## Läroplanen
+
+Puluc är gjord efter svensk läroplan (Lgr22) men är ännu inte kopplad till ett visst centralt innehåll på Skolappar.
+
+## Om Skolappar
+
+Puluc är en av apparna på [Skolappar](https://www.skolappar.org) – enkla pedagogiska appar som föräldrar bygger för att göra lärande tillgängligt för alla barn. Apparna följer svensk läroplan (Lgr22), är gratis att använda och är öppen källkod. Puluc körs på [Shipholm](https://shipholm.com), som driftar appar på servrar i EU.
+
+## Kör lokalt
+
+Vanlig HTML, CSS och JavaScript utan byggsteg. Servera mappen med valfri webbserver:
+
+```bash
+python3 -m http.server 8080
+```
+
+Det finns också en `Dockerfile` för att köra appen i en container.
 
 ## Regler (så som appen spelar dem)
 
@@ -62,3 +71,13 @@ innan spelet publiceras. Det är inte gjort.
 Texten, reglerna, bilderna och spelets uppbyggnad gjordes med hjälp av AI när spelet byggdes och ligger
 färdiga i appen. Inget skickas till någon AI när eleven spelar, inget elevdata lämnar enheten och eleven
 kan därför aldrig få ett oväntat svar. Kotten är en liten sökning i koden.
+
+## Bygg en egen app
+
+Koppla din AI-agent (Claude, ChatGPT, Cursor med flera) till `https://www.skolappar.org/mcp`. Agenten får byggguiden, färdiga startmallar, maskoten Kotten och kontrollerna, och den skickar in den färdiga appen för granskning.
+
+Appen kan publiceras var som helst med en publik https-adress. [Shipholm](https://shipholm.com) är gjort för det: agenten publicerar i ett steg, varje push till `main` blir en ny version och appen körs i Europa.
+
+## Licens
+
+Koden är öppen källkod under MIT-licensen – se [LICENSE](LICENSE).

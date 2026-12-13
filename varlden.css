@@ -104,3 +104,4 @@ main { flex: 1; width: 100%; }
    (inside the safe edges) stay empty on every screen: top rows are at least 80 px tall and start
    88 px in, screens without a top row start 80 px down. */
 .vl-top { min-height: calc(80px + env(safe-area-inset-top)); padding-left: calc(88px + env(safe-area-inset-left)); }
+@media (max-width: 480px) { .vl-top h1 small { display: none; } } /* the place is in the text below; on a phone it was cut off */
